@@ -45,7 +45,7 @@ body{touch-action:none;-webkit-tap-highlight-color:transparent}
   <img src="img/logo.png" alt="Aethrion">
   <div class="bar"><i id="prog"></i></div>
   <div id="msg">Preparando o reino… 0%</div>
-  <div id="tip">Na primeira vez o jogo baixa uns 180 MB. Depois fica guardado e abre bem mais rápido.</div>
+  <div id="tip">Na primeira vez o jogo baixa uns 250 MB. Depois fica guardado e abre bem mais rápido.</div>
 </div>
 
 <div id="gira"><div class="cel"></div><b>Vire o celular</b><p>O Aethrion é jogado com o celular deitado.</p></div>
@@ -83,7 +83,7 @@ function fail(t){
 }
 if (isMobile) {
   document.body.classList.add("mob");
-  document.getElementById("tip").textContent = "Celular: use o celular deitado. Analógico à esquerda, botões de ataque à direita. Use o Wi-Fi: na primeira vez o jogo baixa uns 180 MB.";
+  document.getElementById("tip").textContent = "Celular: use o celular deitado. Analógico à esquerda, botões de ataque à direita. Use o Wi-Fi: na primeira vez o jogo baixa uns 250 MB.";
   // no primeiro toque entra em tela cheia e tenta travar na horizontal (Android; no iPhone o navegador não deixa)
   const cheia = () => {
     const el = document.documentElement, rq = el.requestFullscreen || el.webkitRequestFullscreen;
