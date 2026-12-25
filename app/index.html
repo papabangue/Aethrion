@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Aethrion Android (teste)</title>
+<style>
+body{margin:0;min-height:100vh;background:#07050d;color:#ece6f5;font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box}
+main{max-width:440px;width:100%}
+h1{color:#f0bd52;font-size:26px;margin:0 0 8px}
+p{color:#bdb5d3;line-height:1.45}
+button{font:800 18px system-ui;color:#2a1606;background:linear-gradient(#ffd77a,#d9962c);border:0;border-radius:12px;padding:16px 26px;width:100%;margin-top:14px}
+button:disabled{opacity:.5}
+.bar{height:14px;border-radius:8px;background:#0009;border:2px solid #a8761f;overflow:hidden;margin-top:18px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#d9962c,#ffd77a)}
+#msg{margin-top:10px;font-weight:700}
+ol{text-align:left;color:#bdb5d3;line-height:1.5;padding-left:20px}
+</style>
+</head>
+<body>
+<main>
+<h1>Aethrion para Android</h1>
+<p>Versão de teste 0.9.0-beta · 338 MB · use o Wi-Fi.</p>
+<button id="go">Baixar o app</button>
+<div class="bar"><i id="prog"></i></div>
+<div id="msg"></div>
+<ol>
+<li>Toque em <b>Baixar o app</b> e espere chegar em 100%.</li>
+<li>Toque em <b>Abrir</b> no arquivo baixado (ou abra em Downloads).</li>
+<li>Se o Android bloquear, toque em <b>Configurações → Permitir desta fonte</b> e volte.</li>
+<li>Toque em <b>Instalar</b>. Se o Play Protect avisar, toque em <b>Mais detalhes → Instalar mesmo assim</b>.</li>
+</ol>
+</main>
+<script>
+const PARTES = 17, NOME = "aethrion.apk.part", ARQ = "Aethrion-0.9.0-beta.apk", V = "1";
+const msg = t => document.getElementById("msg").textContent = t;
+document.getElementById("go").onclick = async (e) => {
+  const b = e.target; b.disabled = true;
+  const blobs = new Array(PARTES); let feitas = 0;
+  try {
+    let prox = 0;
+    const baixa = async () => {
+      while (prox < PARTES) {
+        const i = prox++, n = String(i).padStart(2, "0");
+        for (let t = 0; ; t++) {
+          try { const r = await fetch(NOME + n + "?v=" + V); if (!r.ok) throw 0; blobs[i] = await r.blob(); break; }
+          catch (x) { if (t >= 2) throw x; await new Promise(o => setTimeout(o, 1500)); }
+        }
+        feitas++; document.getElementById("prog").style.width = (feitas / PARTES * 100) + "%"; msg("Baixando… " + Math.round(feitas / PARTES * 100) + "%");
+      }
+    };
+    await Promise.all([baixa(), baixa(), baixa()]);
+    const apk = new Blob(blobs, {type: "application/vnd.android.package-archive"});
+    const a = document.createElement("a"); a.href = URL.createObjectURL(apk); a.download = ARQ; document.body.appendChild(a); a.click();
+    msg("Pronto! Abra o arquivo " + ARQ + " para instalar.");
+    b.textContent = "Salvar de novo"; b.disabled = false; b.onclick = () => a.click();
+  } catch (x) { msg("A internet falhou. Toque de novo para tentar."); b.disabled = false; }
+};
+</script>
+</body>
+</html>
